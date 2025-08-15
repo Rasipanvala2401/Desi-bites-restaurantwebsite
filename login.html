@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stlesheet" href="bootstrap.min.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="wrapper">
+
+        <form action="home.php" onsubmit="return mydata()">
+            <h2>  LOG-IN </h2>
+            <div class="input-field">
+                <input type="text" id="email">
+                <label> ENTER YOUR E-MAIL</label>
+            </div>
+            <div class="input-field">
+                <input type="password" id="password">
+                <label> ENTER YOUR  PASSWORD</label>
+            </div>
+            <div class="forget">
+                <label for="remember">
+                <input type="checkbox" id="remember">
+                <p> REMEMBER ME</p>
+            </label>
+            <a href="#" style="color: blue;"> FORGOT PASSWORD</a>
+            </div>
+            <button type ="submit"> LOG-IN </button><br>
+            <div class="register"> <p style="color: #fff;"> DON'T HAVE AN ACCOUNT?
+             <br>  <a href="#" style="color: blue;">REGISTER</a></p>
+            </div>
+            <script language="javascript">
+            function mydata() {
+                eid = document.getElementById("email").value;
+                at_pos = eid.indexOf("@");
+                dot_pos = eid.lastIndexOf(".");
+                pass = document.getElementById("password").value;
+                
+                if(eid == "" || pass == ""){
+                    alert("All field is compulsory !");
+                    return false;
+                }
+
+                else if((at_pos<1) || ((dot_pos - at_pos) < 2)){
+                    alert("Please enter valid email");
+                    return false;
+                }
+
+                else if(pass.length < 8 || pass.length > 8){
+                    alert("Maximum length of password is 8 !");
+                    return false;
+                }
+
+                else {
+                    alert("Log in Successfully !");
+                    return true;
+                }
+
+            }
+        </script>
+        </form>
+    </div>
+</body>
+</html>
+
+<?php
+    include("conn.php");
+?>

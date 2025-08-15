@@ -1,0 +1,15 @@
+*{
+    padding: 0;
+}
+.primage{
+    position: absolute;
+    height: 200px;
+    width: 200px;
+    border: solid 2px rgb(255,47,165);
+}
+
+.primage:hover{
+    border: 2px solid black;
+    padding: 12px;
+    transition: 0.3s;
+}

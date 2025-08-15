@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style2.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container">
+        <form action="we" method="POST" onsubmit="return mydata()">
+            <h1> CONTACT US FORM </h1>
+            <input type="text" id="firstname" placeholder="ENTER YOUR FIRSTNAME">
+            <input type="text" id="lastname" placeholder="ENTER YOUR LAST NAME">
+            <input type="text" id="emailid" placeholder="ENTER YOUR EMAIL ID">
+            <input type="text" id="mobile" placeholder="ENTER PHONE NUMBER">
+            <h3> TYPE YOUR MESSAGE</h3>
+            <textarea id="add"></textarea>
+            <input type="submit" value="SEND" id="button">
+            <script language="javascript">
+                function mydata() {
+                    fname = document.getElementById("firstname").value;
+                    lname = document.getElementById("lastname").value;
+                    eid = document.getElementById("emailid").value;
+                    at_pos = eid.indexOf("@");
+                    dot_pos = eid.lastIndexOf(".");
+                    mob = document.getElementById("mobile").value;
+                    sadd = document.getElementById("add").value;
+                    mob_format = mob.match(/^\d{10}$/);
+                    if (fname == "" || lname == "" || eid == "" || mob == "" || sadd == "") {
+                        alert("All field is compulsory !");
+                        return false;
+                    }
+
+                    else if ((at_pos < 1) || (dot_pos - at_pos) < 2) {
+                        alert("Please enter valid email id !");
+                        return false;
+                    }
+
+                    else if (mob != mob_format) {
+                        alert("Phone number must have 10 digits only !");
+                        return false;
+                    }
+
+                    else {
+                        alert("Submitted !");
+                        return true;
+                    }
+
+                }
+            </script>
+        </form>
+    </div>
+</body>
+
+</html>

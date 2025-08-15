@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="review.css">
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <link rel="stylesheet" href="bootstrap5.css">
+
+
+    <title>Document</title>
+</head>
+
+<body>
+    
+    <div class="menu">
+        <div class="heading">
+            <h1> DESI BITES </h1>
+            <h3>&mdash; REVIEW SECTION &mdash; </h3>
+        </div>
+    </div>
+    
+  
+    <div class="container">
+        <h1>CUSTOMER'S REVIEW</h1>
+
+        <div class="review-form">
+h            <form id="reviewForm">
+                <label for="name">NAME:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="rating">RATING:</label>
+                <select id="rating" name="rating" required>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Average</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="1">1 - Terrible</option>
+                </select>
+
+                <label for="review">REVIEW:</label>
+                <textarea id="review" name="review" rows="4" required></textarea>
+                <a href="home.php">
+                <button type="submit">SUBMIT</button>
+            </a>
+            </form>
+        </div>
+
+        <div class="reviews">
+            <h2>THANKS FOR YOUR LOVE</h2>
+            <div id="reviewList">
+                <!-- Reviews will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
